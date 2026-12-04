@@ -2,20 +2,12 @@
 import { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowLeft, ExternalLink, Github, Download, X, ZoomIn, ZoomOut, RotateCcw } from "lucide-react";
+import { ArrowLeft, Briefcase, Download, Users, Workflow, X, ZoomIn, ZoomOut, RotateCcw } from "lucide-react";
 import Header from "@/components/header";
 import ImageLightbox from "@/components/image-lightbox";
 import Footer from "@/components/footer";
 
-// Import project images
-import img1 from "@/assets/images/projects/img-1.jpg";
-import img2 from "@/assets/images/projects/img-13.png";
-import img3 from "@/assets/images/projects/img-14.png";
-import img4 from "@/assets/images/projects/img-15.png";
-import img5 from "@/assets/images/projects/img-2.png";
-import img6 from "@/assets/images/projects/img-3.png";
-import img7 from "@/assets/images/projects/img-4.png";
-import img8 from "@/assets/images/projects/img-5.png";
+import { projects, projectCategories } from "@/data/projects";
 
 export default function Portfolio() {
   const [lightboxState, setLightboxState] = useState<{
@@ -43,111 +35,13 @@ export default function Portfolio() {
   const [isDragging, setIsDragging] = useState(false);
   const [dragStart, setDragStart] = useState({ x: 0, y: 0 });
 
-  const allProjects = [
-    {
-      title: "AI Based Factchecking Platform (Khoj-BD)",
-      description: "Artificial Intelligence Powered First Bangla Fact Checking Platform. This platform uses advanced NLP and machine learning algorithms to verify news and information in Bengali language.",
-      longDescription: "A comprehensive fact-checking platform that leverages AI to combat misinformation in Bengali content. Features include automated content analysis, source verification, and real-time fact-checking capabilities.",
-      tags: ["React", "Node.js", "MongoDB", "AI/ML", "NLP"],
-      image: img1,
-      category: "AI/ML",
-      year: "2024",
-      status: "Live",
-      liveUrl: "#",
-      githubUrl: "#"
-    },
-    {
-      title: "LLM Platform (Bangla AI)",
-      description: "Modern AI solutions for all your Bengali language needs - anytime, anywhere. A comprehensive language model platform specifically designed for Bengali language processing.",
-      longDescription: "An advanced Large Language Model platform optimized for Bengali language tasks including text generation, translation, summarization, and conversational AI capabilities.",
-      tags: ["Next.js", "TypeScript", "TailwindCSS", "OpenAI", "Python"],
-      image: img2,
-      category: "AI/ML",
-      year: "2024",
-      status: "Live",
-      liveUrl: "#",
-      githubUrl: "#"
-    },
-    {
-      title: "Complaint Management System",
-      description: "A Digital Solution centralizes and automates the process of handling complaints. Streamlines workflow from complaint submission to resolution with real-time tracking.",
-      longDescription: "Enterprise-grade complaint management system with automated routing, priority assignment, SLA tracking, and comprehensive reporting dashboard for efficient complaint resolution.",
-      tags: ["React Native", "Firebase", "Redux", "Node.js"],
-      image: img3,
-      category: "Enterprise",
-      year: "2023",
-      status: "Live",
-      liveUrl: "#",
-      githubUrl: "#"
-    },
-    {
-      title: "ERP System",
-      description: "Enterprise Resource Planning system is a type of business management software that integrates various business processes and functions into a unified system.",
-      longDescription: "Comprehensive ERP solution covering inventory management, financial accounting, HR management, and supply chain optimization with real-time analytics and reporting.",
-      tags: ["React", "Storybook", "CSS-in-JS", "PostgreSQL", "Docker"],
-      image: img4,
-      category: "Enterprise",
-      year: "2023",
-      status: "Live",
-      liveUrl: "#",
-      githubUrl: "#"
-    },
-    // Additional projects
-    {
-      title: "E-commerce Platform",
-      description: "Modern e-commerce solution with advanced features including AI-powered recommendations, real-time inventory management, and seamless payment integration.",
-      longDescription: "Full-stack e-commerce platform with microservices architecture, featuring AI-driven product recommendations, advanced search capabilities, and multi-vendor support.",
-      tags: ["Next.js", "Stripe", "PostgreSQL", "Redis", "Docker"],
-      image: img5,
-      category: "E-commerce",
-      year: "2023",
-      status: "Live",
-      liveUrl: "#",
-      githubUrl: "#"
-    },
-    {
-      title: "Healthcare Management System",
-      description: "Comprehensive healthcare management platform for hospitals and clinics with patient management, appointment scheduling, and medical records.",
-      longDescription: "Digital healthcare solution featuring patient portal, doctor dashboard, appointment management, electronic health records, and telemedicine capabilities.",
-      tags: ["React", "Node.js", "MongoDB", "Socket.io", "AWS"],
-      image: img6,
-      category: "Healthcare",
-      year: "2022",
-      status: "Live",
-      liveUrl: "#",
-      githubUrl: "#"
-    },
-    {
-      title: "Learning Management System",
-      description: "Comprehensive LMS platform for educational institutions with course management, student tracking, and interactive learning tools.",
-      longDescription: "Full-featured learning management system with video streaming, assignment management, grade tracking, and collaborative learning tools.",
-      tags: ["React", "Express.js", "MySQL", "WebRTC", "AWS S3"],
-      image: img7,
-      category: "Education",
-      year: "2023",
-      status: "Live",
-      liveUrl: "#",
-      githubUrl: "#"
-    },
-    {
-      title: "Real Estate Platform",
-      description: "Modern real estate platform with property listings, virtual tours, mortgage calculator, and agent management system.",
-      longDescription: "Comprehensive real estate solution featuring property search, virtual reality tours, mortgage calculations, and CRM for real estate agents.",
-      tags: ["Vue.js", "Laravel", "PostgreSQL", "Stripe", "Google Maps API"],
-      image: img8,
-      category: "Real Estate",
-      year: "2022",
-      status: "Live",
-      liveUrl: "#",
-      githubUrl: "#"
-    }
-  ];
+  const allProjects = projects;
 
-  const categories = ["All", "AI/ML", "Enterprise", "E-commerce", "Healthcare", "Education", "Real Estate"];
-  const [selectedCategory, setSelectedCategory] = useState("All");
+  const categories = projectCategories;
+  const [selectedCategory, setSelectedCategory] = useState<string>("All");
 
-  const filteredProjects = selectedCategory === "All" 
-    ? allProjects 
+  const filteredProjects = selectedCategory === "All"
+    ? allProjects
     : allProjects.filter(project => project.category === selectedCategory);
 
   const handleImageClick = (imageSrc: string, imageAlt: string) => {
@@ -224,7 +118,7 @@ export default function Portfolio() {
       <Header />
       <div className="min-h-screen bg-background">
         {/* Header - Hero Style */}
-        <div className="bg-gradient-to-br from-background via-background to-accent/5 py-20">
+        <div className="relative py-20 grid-paper">
           <div className="max-w-6xl mx-auto px-4">
 
             
@@ -234,11 +128,14 @@ export default function Portfolio() {
                 {/* Header Section */}
                 <div className="text-center md:text-left space-y-4">
                   <div className="flex items-center justify-center md:justify-start gap-3 flex-wrap">
-                    <h1 className="text-3xl md:text-4xl font-bold text-foreground">
-                      Engr Abu Kowsar
-                    </h1>
-                    <span className="px-3 py-1 bg-blue-100 dark:bg-blue-900/30 text-blue-800 dark:text-blue-300 rounded-full text-sm font-semibold">PMP</span>
-                    <span className="px-3 py-1 bg-green-100 dark:bg-green-900/30 text-green-800 dark:text-green-300 rounded-full text-sm font-semibold">PMI-ACP</span>
+                    <div>
+                      <p className="eyebrow mb-3">Project portfolio</p>
+                      <h1 className="text-5xl md:text-6xl text-foreground leading-none">
+                        Work I&apos;ve <em className="text-accent">led</em>
+                      </h1>
+                    </div>
+                    <span className="px-3 py-1 border border-border rounded-full font-mono text-xs uppercase tracking-wider text-muted-foreground">PMP</span>
+                    <span className="px-3 py-1 border border-border rounded-full font-mono text-xs uppercase tracking-wider text-muted-foreground">PMI-ACP</span>
                   </div>
                 </div>
 
@@ -255,7 +152,7 @@ export default function Portfolio() {
                       link.click();
                       document.body.removeChild(link);
                     }}
-                    className="w-full flex items-center justify-center gap-3 px-8 py-4 bg-gradient-to-r from-teal-500 to-cyan-500 text-white rounded-xl font-semibold hover:from-teal-600 hover:to-cyan-600 transition-all duration-300 shadow-lg hover:shadow-xl border-2 border-teal-400/50 text-lg"
+                    className="w-full flex items-center justify-center gap-3 px-8 py-4 bg-primary text-primary-foreground rounded-full font-semibold hover:bg-primary/90 transition-colors text-lg"
                   >
                     <Download size={20} />
                     Download Resume (PDF)
@@ -265,36 +162,19 @@ export default function Portfolio() {
                 {/* Social Links */}
                 <div className="flex justify-center md:justify-start gap-8 pt-4">
                   <a
-                    href="https://linkedin.com"
+                    href="https://www.linkedin.com/in/abukowsar/"
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="text-blue-600 hover:text-blue-700 font-medium text-lg transition-colors"
+                    className="text-primary hover:text-accent font-medium text-lg transition-colors"
                   >
                     LinkedIn
-                  </a>
-                  <a
-                    href="https://github.com"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="text-gray-700 hover:text-gray-800 font-medium text-lg transition-colors"
-                  >
-                    GitHub
-                  </a>
-                  <a
-                    href="https://upwork.com"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="text-green-600 hover:text-green-700 font-medium text-lg transition-colors"
-                  >
-                    Upwork
                   </a>
                 </div>
 
                 {/* Description */}
                 <div className="pt-4">
                   <p className="text-lg text-muted-foreground text-center md:text-left">
-                    Explore my complete collection of projects, from AI-powered solutions to enterprise applications. 
-                    Each project represents a unique challenge and innovative solution.
+                    A portfolio of national-scale GovTech, cyber-safety, AI, EdTech and event platforms I have led, with my role, delivery approach and key deliverables for each.
                   </p>
                 </div>
               </div>
@@ -312,8 +192,8 @@ export default function Portfolio() {
                     <p className="text-muted-foreground">Categories</p>
                   </div>
                   <div className="text-center p-6 bg-card/50 backdrop-blur-sm border border-border rounded-xl">
-                    <p className="text-3xl font-bold text-accent mb-2">100%</p>
-                    <p className="text-muted-foreground">Success Rate</p>
+                    <p className="text-3xl font-bold text-accent mb-2">PMP</p>
+                    <p className="text-muted-foreground">& PMI-ACP Certified</p>
                   </div>
                   <div className="text-center p-6 bg-card/50 backdrop-blur-sm border border-border rounded-xl">
                     <p className="text-3xl font-bold text-accent mb-2">12+</p>
@@ -370,89 +250,98 @@ export default function Portfolio() {
         <div className="py-16 px-4">
           <div className="max-w-6xl mx-auto">
             <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
-              {filteredProjects.map((project, index) => (
-                <div
-                  key={index}
-                  className="group bg-card border border-border rounded-xl overflow-hidden hover:border-accent transition-all hover:shadow-xl hover:shadow-accent/10 hover:-translate-y-2"
+              {filteredProjects.map((project) => (
+                <article
+                  key={project.title}
+                  className="group bg-card border border-border rounded-xl overflow-hidden hover:border-accent transition-all hover:shadow-xl hover:shadow-accent/10 hover:-translate-y-1 flex flex-col"
                 >
                   <div className="relative h-48 bg-gradient-to-br from-accent/10 to-accent/5 overflow-hidden group/image">
                     <Image
                       src={project.image}
                       alt={project.title}
                       fill
-                      className="object-cover group-hover:scale-110 transition-transform duration-300"
+                      sizes="(min-width: 1024px) 33vw, (min-width: 768px) 50vw, 100vw"
+                      className="object-cover object-top group-hover:scale-105 transition-transform duration-300"
                     />
-                    
+
                     {/* Fullscreen Button */}
                     <button
                       onClick={() => handleFullscreenImage(project.image.src, project.title)}
-                      className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-12 h-12 bg-black/50 hover:bg-black/70 text-white rounded-full flex items-center justify-center opacity-0 group/image-hover:opacity-100 transition-all duration-300 hover:scale-110"
+                      aria-label={`View ${project.title} full screen`}
+                      className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-12 h-12 bg-black/50 hover:bg-black/70 text-white rounded-full flex items-center justify-center opacity-0 group-hover/image:opacity-100 transition-all duration-300 hover:scale-110"
                     >
                       <ZoomIn className="w-5 h-5" />
                     </button>
-                    
+
                     <div className="absolute top-4 left-4">
                       <span className="px-3 py-1 bg-background/90 text-foreground rounded-full text-xs font-medium">
                         {project.category}
                       </span>
                     </div>
                     <div className="absolute top-4 right-4">
-                      <span className={`px-3 py-1 rounded-full text-xs font-medium ${
-                        project.status === 'Live' 
-                          ? 'bg-green-500/90 text-white' 
-                          : 'bg-yellow-500/90 text-white'
+                      <span className={`px-3 py-1 rounded-full text-xs font-medium text-white ${
+                        project.status === "In Progress" ? "bg-yellow-500/90" : project.status === "Completed" ? "bg-blue-600/90" : "bg-green-600/90"
                       }`}>
                         {project.status}
                       </span>
                     </div>
-                    
-                    {/* Hover Overlay */}
-                    <div className="absolute inset-0 bg-black/0 group/image-hover:bg-black/20 transition-all duration-300"></div>
                   </div>
-                  
-                  <div className="p-6">
-                    <div className="flex items-center justify-between mb-2">
-                      <h3 className="text-xl font-bold text-foreground group-hover:text-accent transition-colors">
+
+                  <div className="p-6 flex flex-col flex-1">
+                    <div className="flex items-start justify-between gap-3 mb-2">
+                      <h3 className="text-lg font-bold text-foreground group-hover:text-accent transition-colors">
                         {project.title}
                       </h3>
-                      <span className="text-sm text-muted-foreground">
+                      <span className="text-sm text-muted-foreground shrink-0">
                         {project.year}
                       </span>
                     </div>
-                    
+
                     <p className="text-muted-foreground mb-4 text-sm leading-relaxed">
-                      {project.description}
+                      {project.summary}
                     </p>
-                    
-                    <div className="flex flex-wrap gap-2 mb-4">
-                      {project.tags.map((tag, i) => (
+
+                    <dl className="space-y-2 text-sm mb-4">
+                      <div className="flex gap-2">
+                        <Briefcase className="w-4 h-4 text-primary shrink-0 mt-0.5" />
+                        <dt className="sr-only">Role</dt>
+                        <dd className="text-muted-foreground"><span className="font-medium text-foreground">Role:</span> {project.role}</dd>
+                      </div>
+                      <div className="flex gap-2">
+                        <Workflow className="w-4 h-4 text-primary shrink-0 mt-0.5" />
+                        <dt className="sr-only">Approach</dt>
+                        <dd className="text-muted-foreground"><span className="font-medium text-foreground">Approach:</span> {project.methodology}</dd>
+                      </div>
+                      <div className="flex gap-2">
+                        <Users className="w-4 h-4 text-primary shrink-0 mt-0.5" />
+                        <dt className="sr-only">Stakeholders</dt>
+                        <dd className="text-muted-foreground"><span className="font-medium text-foreground">Stakeholders:</span> {project.stakeholders}</dd>
+                      </div>
+                    </dl>
+
+                    <div className="mb-4">
+                      <p className="text-xs font-semibold uppercase tracking-wide text-muted-foreground mb-2">Key deliverables</p>
+                      <ul className="space-y-1">
+                        {project.deliverables.map((d) => (
+                          <li key={d} className="text-sm text-foreground/80 flex gap-2">
+                            <span className="text-accent">▸</span>{d}
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+
+                    <div className="flex flex-wrap gap-2 mt-auto pt-2">
+                      {project.tech.map((tag) => (
                         <span
-                          key={i}
+                          key={tag}
                           className="px-2 py-1 bg-accent/10 text-accent rounded text-xs font-medium"
                         >
                           {tag}
                         </span>
                       ))}
                     </div>
-                    
-                    <div className="flex gap-3">
-                      <a
-                        href={project.liveUrl}
-                        className="flex-1 inline-flex items-center justify-center gap-2 px-4 py-2 bg-primary text-primary-foreground rounded-lg text-sm font-medium hover:bg-primary/90 transition-colors"
-                      >
-                        <ExternalLink className="w-4 h-4" />
-                        Live Demo
-                      </a>
-                      <a
-                        href={project.githubUrl}
-                        className="inline-flex items-center justify-center gap-2 px-4 py-2 border border-border rounded-lg text-sm font-medium hover:bg-muted transition-colors"
-                      >
-                        <Github className="w-4 h-4" />
-                        Code
-                      </a>
-                    </div>
                   </div>
-                </div>
+                </article>
               ))}
             </div>
           </div>

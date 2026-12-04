@@ -1,145 +1,127 @@
 "use client";
-import img1 from "@/assets/images/projects/img-1.jpg";
-import img2 from "@/assets/images/projects/img-13.png";
-import img3 from "@/assets/images/projects/img-14.png";
-import img4 from "@/assets/images/projects/img-15.png";
 import Image from "next/image";
-import ImageLightbox from "./image-lightbox";
+import Link from "next/link";
 import { useState } from "react";
+import { ArrowRight, Briefcase, Users, Workflow } from "lucide-react";
+import ImageLightbox from "./image-lightbox";
+import { projects } from "@/data/projects";
 
 export default function Projects() {
-  const [lightboxState, setLightboxState] = useState<{
-    isOpen: boolean;
-    imageSrc: string;
-    imageAlt: string;
-  }>({
-    isOpen: false,
-    imageSrc: "",
-    imageAlt: "",
-  });
-  const projects = [
-    {
-      title: "AI Based Factchecking Platform (Khoj-BD)",
-      description: "Artificial Intelligence Powered First Bangla Fact Checking Platform",
-      tags: ["React", "Node.js", "MongoDB"],
-      image: img1,
-    },
-    {
-      title: "LLM Platform (Bangla AI)",
-      description: "Modern AI solutions for all your Bengali language needs - anytime, anywhere",
-      tags: ["Next.js", "TypeScript", "TailwindCSS"],
-      image: img2,
-    },
-    {
-      title: "Complaint Management System",
-      description: "A Digital Solution centralizes and automates the process of handling complaints",
-      tags: ["React Native", "Firebase", "Redux"],
-      image: img3,
-    },
-    {
-      title: "ERP System",
-      description: "Enterprise Resource Planning, system is a type of business management",
-      tags: ["React", "Storybook", "CSS-in-JS"],
-      image: img4,
-    },
-  ];
+  const [lightbox, setLightbox] = useState({ isOpen: false, imageSrc: "", imageAlt: "" });
 
-  const handleImageClick = (imageSrc: string, imageAlt: string) => {
-    setLightboxState({
-      isOpen: true,
-      imageSrc,
-      imageAlt,
-    });
-  };
-
-  const handleCloseLightbox = () => {
-    setLightboxState({
-      ...lightboxState,
-      isOpen: false,
-    });
-  };
+  const featured = projects.filter((p) => p.featured);
+  const sectors = new Set(projects.map((p) => p.category)).size;
 
   return (
     <>
-      <section id="projects" className="py-20 px-4 bg-muted/30">
+      <section id="projects" className="py-28 px-4 sm:px-6 bg-background">
         <div className="max-w-6xl mx-auto">
-          <div className="text-center mb-16">
-            <h2 className="text-4xl md:text-5xl font-bold text-foreground mb-4">
-              Featured Projects
-            </h2>
-            <p className="text-lg text-muted-foreground">
-              A selection of my recent work, Whhic is highlights impact, technology, and governance relevance.
+          <div className="grid lg:grid-cols-12 gap-10 mb-12 items-end">
+            <div className="lg:col-span-7">
+              <p className="eyebrow mb-5">03 — Selected work</p>
+              <h2 className="text-5xl md:text-6xl text-foreground leading-[1.02]">
+                Recent platforms I&apos;ve <em className="text-accent">led to launch</em>
+              </h2>
+            </div>
+            <p className="lg:col-span-5 text-lg text-muted-foreground leading-relaxed">
+              National-scale GovTech, cyber-safety, AI and EdTech platforms, led from
+              initiation to go-live with a focus on impact and governance.
             </p>
           </div>
 
-          <div className="grid md:grid-cols-2 gap-6">
-            {projects.map((project, index) => (
-              <div
-                key={index}
-                className="group bg-card border border-border rounded-xl overflow-hidden hover:border-accent transition-all hover:shadow-lg"
+          {/* Portfolio at a glance */}
+          <div className="grid grid-cols-3 gap-px rounded-2xl overflow-hidden border border-border bg-border mb-14">
+            {[
+              { value: `${projects.length}+`, label: "Projects led" },
+              { value: `${sectors}`, label: "Sectors" },
+              { value: "2023–26", label: "Recent delivery" },
+            ].map((s) => (
+              <div key={s.label} className="p-5 bg-card">
+                <p className="font-display text-4xl text-foreground">{s.value}</p>
+                <p className="text-xs md:text-sm text-muted-foreground">{s.label}</p>
+              </div>
+            ))}
+          </div>
+
+          <div className="grid md:grid-cols-2 gap-8">
+            {featured.map((project) => (
+              <article
+                key={project.title}
+                className="group bg-card border border-border rounded-3xl overflow-hidden hover:border-accent/50 transition-all hover:shadow-2xl hover:shadow-primary/10 flex flex-col"
               >
-                <div className="h-48 bg-gradient-to-br from-accent/10 to-accent/5 flex items-center justify-center group-hover:from-accent/20 transition-colors overflow-hidden">
+                <button
+                  type="button"
+                  className="relative h-56 overflow-hidden cursor-zoom-in"
+                  onClick={() =>
+                    setLightbox({ isOpen: true, imageSrc: project.image.src, imageAlt: project.title })
+                  }
+                  aria-label={`Enlarge screenshot of ${project.title}`}
+                >
                   <Image
                     src={project.image}
                     alt={project.title}
-                    width={300}
-                    height={300}
-                    className="w-full"
-                    onClick={() =>
-                      handleImageClick(project.image.src, project.title)
-                    }
+                    fill
+                    sizes="(min-width: 768px) 50vw, 100vw"
+                    className="object-cover object-top group-hover:scale-105 transition-transform duration-500"
                   />
-                </div>
-                <div className="p-6">
-                  <h3 className="text-xl font-bold text-foreground mb-2">
-                    {project.title}
-                  </h3>
-                  <p className="text-muted-foreground mb-4">
-                    {project.description}
-                  </p>
-                  <div className="flex flex-wrap gap-2">
-                    {project.tags.map((tag, i) => (
-                      <span
-                        key={i}
-                        className="px-3 py-1 bg-accent/10 text-accent rounded-full text-sm font-medium"
-                      >
+                  <span className="absolute top-4 left-4 px-3 py-1 bg-background/90 text-foreground rounded-full text-xs font-medium">
+                    {project.category}
+                  </span>
+                  <span className="absolute top-4 right-4 px-3 py-1 bg-foreground/85 text-background rounded-full text-xs font-mono">
+                    {project.status} · {project.year}
+                  </span>
+                </button>
+
+                <div className="p-6 flex flex-col flex-1">
+                  <h3 className="font-display text-3xl leading-tight text-foreground mb-2">{project.title}</h3>
+                  <p className="text-muted-foreground text-sm mb-5 leading-relaxed">{project.summary}</p>
+
+                  <dl className="grid gap-2 text-sm mb-5">
+                    <div className="flex gap-2">
+                      <Briefcase className="w-4 h-4 text-primary shrink-0 mt-0.5" />
+                      <dt className="sr-only">Role</dt>
+                      <dd><span className="font-medium text-foreground">Role:</span> <span className="text-muted-foreground">{project.role}</span></dd>
+                    </div>
+                    <div className="flex gap-2">
+                      <Workflow className="w-4 h-4 text-primary shrink-0 mt-0.5" />
+                      <dt className="sr-only">Approach</dt>
+                      <dd><span className="font-medium text-foreground">Approach:</span> <span className="text-muted-foreground">{project.methodology}</span></dd>
+                    </div>
+                    <div className="flex gap-2">
+                      <Users className="w-4 h-4 text-primary shrink-0 mt-0.5" />
+                      <dt className="sr-only">Stakeholders</dt>
+                      <dd><span className="font-medium text-foreground">Stakeholders:</span> <span className="text-muted-foreground">{project.stakeholders}</span></dd>
+                    </div>
+                  </dl>
+
+                  <div className="flex flex-wrap gap-2 mt-auto">
+                    {project.tech.map((tag) => (
+                      <span key={tag} className="px-3 py-1 bg-accent/10 text-accent rounded-full text-xs font-medium">
                         {tag}
                       </span>
                     ))}
                   </div>
                 </div>
-              </div>
+              </article>
             ))}
           </div>
-        </div>
-      {/* View All Button */}
+
           <div className="text-center mt-12">
-            <a 
+            <Link
               href="/portfolio"
-              className="inline-flex items-center gap-2 px-8 py-4 bg-primary text-primary-foreground rounded-xl font-semibold hover:bg-primary/90 transition-all duration-300 hover:shadow-xl hover:shadow-primary/25 hover:scale-105"
+              className="inline-flex items-center gap-2 h-12 px-7 bg-primary text-primary-foreground rounded-full font-semibold hover:bg-primary/90 transition-colors"
             >
-              View More Projects
-              <svg
-                className="w-5 h-5"
-                fill="none"
-                stroke="currentColor"
-                viewBox="0 0 24 24"
-              >
-                <path
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  strokeWidth={2}
-                  d="M17 8l4 4m0 0l-4 4m4-4H3"
-                />
-              </svg>
-            </a>
+              View All {projects.length} Projects
+              <ArrowRight className="w-5 h-5" />
+            </Link>
           </div>
+        </div>
       </section>
       <ImageLightbox
-        isOpen={lightboxState.isOpen}
-        imageSrc={lightboxState.imageSrc}
-        imageAlt={lightboxState.imageAlt}
-        onClose={handleCloseLightbox}
+        isOpen={lightbox.isOpen}
+        imageSrc={lightbox.imageSrc}
+        imageAlt={lightbox.imageAlt}
+        onClose={() => setLightbox((s) => ({ ...s, isOpen: false }))}
       />
     </>
   );

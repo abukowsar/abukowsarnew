@@ -2,14 +2,18 @@
 import { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowLeft, Calendar, Clock, Download } from "lucide-react";
+import { ArrowLeft, ArrowUpRight, Calendar, Clock } from "lucide-react";
 import ImageLightbox from "@/components/image-lightbox";
 import Footer from "@/components/footer";
+import Header from "@/components/header";
 
 // Import blog images
 import blog1 from "@/assets/images/blog/blog/blog1.jpg";
 import blog2 from "@/assets/images/blog/blog/blog2.png";
 import blog3 from "@/assets/images/blog/blog/blog3.png";
+import embassyIct from "@/assets/images/blog/blog/embassy-ict-officer.webp";
+import stemAi from "@/assets/images/blog/blog/stem-ai-education.webp";
+import digitalTransformation from "@/assets/images/blog/blog/digital-transformation.png";
 
 export default function News() {
   const [lightboxState, setLightboxState] = useState<{
@@ -33,8 +37,8 @@ export default function News() {
       readTime: "5 min read",
       image: blog1,
       icon: "🌐",
-      color: "bg-blue-500",
-      author: "Abu Kowsar",
+      color: "bg-primary",
+      author: "Engr Abu Kowsar",
       tags: ["AI", "Fact-checking", "Bengali", "Technology"]
     },
     {
@@ -47,7 +51,7 @@ export default function News() {
       readTime: "7 min read",
       image: blog2,
       icon: "📱",
-      color: "bg-purple-500",
+      color: "bg-accent",
       author: "Dr. Sarah Ahmed",
       tags: ["Education", "ICT", "Learning", "Innovation"]
     },
@@ -61,55 +65,58 @@ export default function News() {
       readTime: "6 min read",
       image: blog3,
       icon: "🚀",
-      color: "bg-green-500",
+      color: "bg-primary",
       author: "Mohammad Rahman",
       tags: ["Innovation", "Agriculture", "Digital Platform", "Blockchain"]
     },
     {
       id: 4,
-      title: "Digital Transformation in Government Services",
-      excerpt: "How e-governance initiatives are reshaping public service delivery through innovative digital solutions and citizen-centric approaches.",
-      fullContent: "The digital transformation of government services has accelerated significantly, with citizen-centric design at its core. Modern e-governance platforms are leveraging cloud computing, artificial intelligence, and mobile-first approaches to deliver seamless public services. Key achievements include 90% reduction in processing time for government applications, 24/7 service availability, and improved transparency through real-time tracking systems. The integration of digital identity systems and blockchain technology has enhanced security while simplifying citizen interactions with government agencies.",
+      title: "Why Every Embassy Needs an ICT Officer (Technical and Economical point of view)",
+      excerpt: "Diplomacy has moved into the network layer. Trade, services, labour, crime and influence now travel over fibre and satellite, and every Bangladeshi mission abroad now needs a dedicated ICT officer.",
+      fullContent: "A modern embassy is, functionally, a data-processing entity: its consular section handles biometrics, e-passport enrolment, identity verification and attestations for Bangladeshi citizens. This article makes the case for a dedicated ICT officer in every mission with a dual mandate. Inwardly, the officer owns the mission's networks, consular systems, security baseline and incident response, coordinating with the national CERT. Outwardly, the officer advances Bangladesh's digital economy abroad: promoting IT and ITES exports, supporting freelancers, attracting technology investment and representing the country in technical forums.",
       category: "GovTech",
-      date: "5 Jun, 2024",
-      readTime: "8 min read",
-      image: blog2,
+      date: "9 Sep, 2026",
+      readTime: "5 min read",
+      image: embassyIct,
       icon: "🏛️",
-      color: "bg-orange-500",
-      author: "Fatima Khan",
-      tags: ["Government", "Digital Transformation", "E-governance", "Public Service"]
+      color: "bg-primary",
+      author: "Engr Abu Kowsar",
+      tags: ["Diplomacy","ICT","Digital Economy","Cybersecurity"],
+      url: "https://medium.com/@m.a.kowsar/why-every-embassy-needs-an-ict-officer-technical-and-economical-point-of-view-5f3ff337b7a8"
     },
     {
       id: 5,
-      title: "Cybersecurity Best Practices for Modern Organizations",
-      excerpt: "Essential security measures and protocols to protect digital assets in an increasingly connected world.",
-      fullContent: "As cyber threats evolve in sophistication and frequency, organizations must adopt comprehensive cybersecurity strategies. This includes implementing zero-trust architecture, regular security audits, employee training programs, and incident response plans. Modern cybersecurity frameworks emphasize proactive threat detection using AI-powered monitoring systems, multi-factor authentication, and encrypted communications. Organizations that have implemented these practices report 70% fewer security incidents and significantly reduced recovery times when breaches do occur.",
-      category: "Security",
-      date: "20 May, 2024",
-      readTime: "10 min read",
-      image: blog1,
-      icon: "🔐",
-      color: "bg-red-500",
-      author: "Alex Thompson",
-      tags: ["Cybersecurity", "Data Protection", "Risk Management", "Technology"]
+      title: "Expanding STEM and AI education in Bangladesh: New hope for solving unemployment",
+      excerpt: "Expanding science, technology, engineering, mathematics and AI education is being seen as a potential answer to Bangladesh's rising unemployment, especially among educated youth.",
+      fullContent: "Unemployment among educated young people in Bangladesh runs far above the national average, driven by skill gaps and weak links between education and the labour market. This article looks at the BBS unemployment picture, why STEM and AI skills matter in the Fourth Industrial Revolution, and the government and private initiatives (ICT education, digital labs, coding and project-based learning) that can prepare young people for jobs and entrepreneurship at home and abroad.",
+      category: "Education",
+      date: "4 Feb, 2025",
+      readTime: "6 min read",
+      image: stemAi,
+      icon: "🎓",
+      color: "bg-accent",
+      author: "Engr Abu Kowsar",
+      tags: ["STEM","AI","Education","Employment"],
+      url: "https://medium.com/@m.a.kowsar/expanding-stem-and-ai-education-in-bangladesh-new-hope-for-solving-unemployment-d995cc5a3de5"
     },
     {
       id: 6,
-      title: "AI-Powered Project Management Tools",
-      excerpt: "Leveraging artificial intelligence to streamline project workflows, enhance team collaboration, and improve delivery outcomes.",
-      fullContent: "Artificial intelligence is revolutionizing project management by automating routine tasks, predicting project risks, and optimizing resource allocation. Modern AI-powered tools can analyze historical project data to provide accurate timeline estimates, identify potential bottlenecks before they occur, and suggest optimal team compositions. These tools have shown to improve project success rates by 40% and reduce delivery times by an average of 25%. The integration of natural language processing allows for automated status reporting and intelligent task prioritization.",
-      category: "AI/ML",
-      date: "12 Apr, 2024",
-      readTime: "6 min read",
-      image: blog3,
-      icon: "🤖",
-      color: "bg-cyan-500",
-      author: "Dr. Priya Sharma",
-      tags: ["AI", "Project Management", "Automation", "Productivity"]
+      title: "Digital Transformation in Government Services",
+      excerpt: "How governments can move public services online, putting citizens first with simpler processes, shared digital infrastructure and secure, data-driven delivery.",
+      fullContent: "Digital transformation in government is not only about putting forms online. It means redesigning public services around the citizen, simplifying processes, connecting systems across agencies and using data to make better decisions. This article looks at what it takes to deliver digital public services that are accessible, secure and trusted, and the leadership, skills and infrastructure that make that change last.",
+      category: "GovTech",
+      date: "4 Dec, 2026",
+      readTime: "5 min read",
+      image: digitalTransformation,
+      icon: "🏢",
+      color: "bg-accent",
+      author: "Engr Abu Kowsar",
+      tags: ["GovTech","Digital Transformation","Public Services","E-Government"],
+      url: "https://medium.com/@m.a.kowsar/digital-transformation-in-government-services-fefd2f0edb7d"
     }
   ];
 
-  const categories = ["All", "Technology", "Education", "Innovation", "GovTech", "Security", "AI/ML"];
+  const categories = ["All", ...Array.from(new Set(allNews.map((n) => n.category)))];
   const [selectedCategory, setSelectedCategory] = useState("All");
   const [selectedArticle, setSelectedArticle] = useState<typeof allNews[0] | null>(null);
 
@@ -132,18 +139,11 @@ export default function News() {
     });
   };
 
-  const handleDownloadResume = () => {
-    const link = document.createElement("a");
-    link.href = "/resume.pdf";
-    link.download = "resume.pdf";
-    document.body.appendChild(link);
-    link.click();
-    document.body.removeChild(link);
-  };
 
   if (selectedArticle) {
     return (
       <>
+        <Header />
         <div className="min-h-screen bg-background">
           {/* Article Header */}
           <div className="bg-gradient-to-br from-background via-background to-accent/5 py-12">
@@ -157,7 +157,7 @@ export default function News() {
               </Link>
               
               <div className="mb-6">
-                <span className={`inline-block px-3 py-1 rounded-full text-white text-sm font-medium mb-4 ${selectedArticle.color}`}>
+                <span className={`inline-block px-3 py-1 rounded-full text-primary-foreground text-sm font-medium mb-4 ${selectedArticle.color}`}>
                   {selectedArticle.category}
                 </span>
                 <h1 className="text-3xl md:text-4xl font-bold text-foreground mb-4">
@@ -215,6 +215,16 @@ export default function News() {
                     </span>
                   ))}
                 </div>
+                {selectedArticle.url && (
+                  <a
+                    href={selectedArticle.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="mt-8 inline-flex items-center gap-2 h-12 px-7 rounded-full bg-primary text-primary-foreground font-semibold hover:bg-primary/90 transition-colors"
+                  >
+                    Read the full article on Medium <ArrowUpRight className="w-4 h-4" />
+                  </a>
+                )}
               </div>
             </div>
           </div>
@@ -226,134 +236,24 @@ export default function News() {
 
   return (
     <>
+      <Header />
       <div className="min-h-screen bg-background">
-        {/* Header - Hero Style */}
-        <div className="bg-gradient-to-br from-background via-background to-accent/5 py-20">
-          <div className="max-w-6xl mx-auto px-4">
-            <Link 
-              href="/" 
-              className="inline-flex items-center gap-2 text-muted-foreground hover:text-foreground transition-colors mb-8"
-            >
-              <ArrowLeft className="w-4 h-4" />
-              Back to Home
-            </Link>
-            
-            <div className="grid md:grid-cols-2 gap-12 items-center">
-              {/* Left Side - Content */}
-              <div className="space-y-8">
-                {/* Header Section */}
-                <div className="text-center md:text-left space-y-4">
-                  <h1 className="text-3xl md:text-4xl font-bold text-foreground">
-                    Engr Abu Kowsar (PMP, PMI-ACP)
-                  </h1>
-                  <h2 className="text-4xl md:text-5xl font-bold text-accent leading-tight">
-                    Regular News
-                  </h2>
-                </div>
-
-                {/* Availability Section */}
-                <div className="flex justify-between items-center py-4">
-                  <div>
-                    <p className="text-lg font-semibold text-muted-foreground">News & Articles</p>
-                  </div>
-                  <div className="text-right">
-                    <p className="text-lg font-semibold text-muted-foreground">Latest Updates</p>
-                  </div>
-                </div>
-
-                {/* Download Resume Button */}
-                <div className="w-full">
-                  <button
-                    onClick={handleDownloadResume}
-                    className="w-full flex items-center justify-center gap-3 px-8 py-4 bg-gradient-to-r from-teal-500 to-cyan-500 text-white rounded-xl font-semibold hover:from-teal-600 hover:to-cyan-600 transition-all duration-300 shadow-lg hover:shadow-xl border-2 border-teal-400/50 text-lg"
-                  >
-                    <Download size={20} />
-                    Download Resume (PDF)
-                  </button>
-                </div>
-
-                {/* Social Links */}
-                <div className="flex justify-center md:justify-start gap-8 pt-4">
-                  <a
-                    href="https://linkedin.com"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="text-blue-600 hover:text-blue-700 font-medium text-lg transition-colors"
-                  >
-                    LinkedIn
-                  </a>
-                  <a
-                    href="https://github.com"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="text-gray-700 hover:text-gray-800 font-medium text-lg transition-colors"
-                  >
-                    GitHub
-                  </a>
-                  <a
-                    href="https://upwork.com"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="text-green-600 hover:text-green-700 font-medium text-lg transition-colors"
-                  >
-                    Upwork
-                  </a>
-                </div>
-
-                {/* Description */}
-                <div className="pt-4">
-                  <p className="text-lg text-muted-foreground text-center md:text-left">
-                    Comprehensive up-to-date news coverage, aggregated from sources all over the world. 
-                    Stay informed with the latest developments in technology, innovation, and industry insights.
-                  </p>
-                </div>
-              </div>
-
-              {/* Right Side - Stats & Info */}
-              <div className="space-y-8">
-                {/* News Stats */}
-                <div className="grid grid-cols-2 gap-6">
-                  <div className="text-center p-6 bg-card/50 backdrop-blur-sm border border-border rounded-xl">
-                    <p className="text-3xl font-bold text-accent mb-2">{allNews.length}+</p>
-                    <p className="text-muted-foreground">Total Articles</p>
-                  </div>
-                  <div className="text-center p-6 bg-card/50 backdrop-blur-sm border border-border rounded-xl">
-                    <p className="text-3xl font-bold text-accent mb-2">{categories.length - 1}</p>
-                    <p className="text-muted-foreground">Categories</p>
-                  </div>
-                  <div className="text-center p-6 bg-card/50 backdrop-blur-sm border border-border rounded-xl">
-                    <p className="text-3xl font-bold text-accent mb-2">Weekly</p>
-                    <p className="text-muted-foreground">Updates</p>
-                  </div>
-                  <div className="text-center p-6 bg-card/50 backdrop-blur-sm border border-border rounded-xl">
-                    <p className="text-3xl font-bold text-accent mb-2">Global</p>
-                    <p className="text-muted-foreground">Coverage</p>
-                  </div>
-                </div>
-
-                {/* Quick Navigation */}
-                <div className="bg-card/50 backdrop-blur-sm border border-border rounded-xl p-6">
-                  <h3 className="text-lg font-semibold text-foreground mb-4">Quick Categories</h3>
-                  <div className="grid grid-cols-2 gap-2">
-                    {categories.slice(1, 5).map((category) => (
-                      <button
-                        key={category}
-                        onClick={() => setSelectedCategory(category)}
-                        className={`px-3 py-2 rounded-lg text-sm font-medium transition-all ${
-                          selectedCategory === category
-                            ? "bg-primary text-primary-foreground"
-                            : "bg-muted text-muted-foreground hover:bg-muted/80"
-                        }`}
-                      >
-                        {category}
-                      </button>
-                    ))}
-                  </div>
-                </div>
-              </div>
+        {/* Header */}
+        <section className="relative overflow-hidden border-b border-border">
+          <div aria-hidden className="absolute inset-0 grid-paper [mask-image:radial-gradient(ellipse_at_top,black_30%,transparent_75%)]" />
+          <div className="relative max-w-7xl mx-auto px-4 sm:px-6 py-20 lg:py-24 grid lg:grid-cols-12 gap-10 items-end">
+            <div className="lg:col-span-8">
+              <p className="eyebrow mb-5">Writing &amp; news</p>
+              <h1 className="text-5xl md:text-7xl leading-[0.98] text-foreground">
+                Notes on GovTech, AI and <em className="text-accent">delivery</em>.
+              </h1>
             </div>
+            <p className="lg:col-span-4 text-lg text-muted-foreground leading-relaxed">
+              Updates and perspectives from the programmes I lead: fact-checking, digital public
+              services, cyber safety and project management.
+            </p>
           </div>
-        </div>
+        </section>
 
         {/* Filter Categories */}
         <div className="py-8 bg-background border-b">

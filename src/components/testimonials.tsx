@@ -52,11 +52,12 @@ export default function Testimonials() {
     >
       <div className="max-w-6xl mx-auto">
         <div className="text-center mb-16">
+          <span className="eyebrow inline-block mb-5">Testimonials</span>
           <h2 className="text-4xl md:text-5xl font-bold text-foreground mb-4">
-            Client Testimonials
+            What colleagues &amp; clients say
           </h2>
           <p className="text-lg text-muted-foreground">
-            What my clients say about my work
+            Feedback from the people I&apos;ve delivered with
           </p>
         </div>
 

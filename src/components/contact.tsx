@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { Building2, Mail, Phone, MapPin, Clock } from "lucide-react";
 
 export default function Contact() {
   const [formData, setFormData] = useState({
@@ -10,10 +11,12 @@ export default function Contact() {
     message: "",
   });
   const [loading, setLoading] = useState(false);
+  const [status, setStatus] = useState<null | "sent" | "error">(null);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setLoading(true);
+    setStatus(null);
 
     try {
       const res = await fetch("/api/send-email", {
@@ -25,14 +28,14 @@ export default function Contact() {
       const data = await res.json();
 
       if (data.success) {
-        alert("Message sent successfully!");
+        setStatus("sent");
         setFormData({ name: "", email: "", subject: "", message: "" });
       } else {
-        alert("Failed to send message!");
+        setStatus("error");
       }
     } catch (err) {
       console.error(err);
-      alert("An error occurred. Please try again.");
+      setStatus("error");
     } finally {
       setLoading(false);
     }
@@ -40,19 +43,19 @@ export default function Contact() {
 
   const contactMethods = [
     {
-      icon: "🏠",
+      icon: Building2,
       label: "Address",
       value: "Dept. of ICT, ICT Division, E-14/X, ICT Tower, Agargaon, Dhaka-1207, Bangladesh",
       link: "https://maps.google.com/?q=ICT+Division+Agargaon+Dhaka",
     },
     {
-      icon: "📱",
+      icon: Phone,
       label: "Phone",
-      value: "(+88) 02337730161",
-      link: "tel:+8802337730161",
+      value: "(+88) 01939330099",
+      link: "tel:+8801939330099",
     },
     {
-      icon: "📧",
+      icon: Mail,
       label: "Email",
       value: "abu.kowsar@doict.gov.bd",
       link: "mailto:abu.kowsar@doict.gov.bd",
@@ -62,15 +65,16 @@ export default function Contact() {
   return (
     <section
       id="contact"
-      className="py-20 px-4 bg-gradient-to-br from-accent/10 via-background to-background"
+      className="py-28 px-4 bg-gradient-to-b from-background via-accent/5 to-background"
     >
       <div className="max-w-6xl mx-auto">
         <div className="text-center mb-16">
-          <h2 className="text-4xl md:text-5xl font-bold text-foreground mb-4">
-            Let's Connect
+          <span className="eyebrow inline-block mb-5">09 — Contact</span>
+          <h2 className="text-5xl md:text-6xl font-bold text-foreground mb-4">
+            Let's plan your next <em className="text-accent">launch</em>
           </h2>
           <p className="text-lg text-muted-foreground">
-            Looking for help? Fill the form and start a new adventure.
+            Tell me about your project. I usually reply within 24 hours.
           </p>
         </div>
 
@@ -81,8 +85,8 @@ export default function Contact() {
               href={method.link}
               className="group p-6 border border-border rounded-xl bg-card hover:border-accent hover:bg-accent/5 transition-all duration-300 text-center hover:-translate-y-1"
             >
-              <div className="text-4xl mb-3 group-hover:scale-110 transition-transform">
-                {method.icon}
+              <div className="mx-auto mb-4 w-12 h-12 rounded-xl bg-primary/10 text-primary flex items-center justify-center group-hover:bg-accent group-hover:text-accent-foreground transition-colors">
+                <method.icon className="w-5 h-5" />
               </div>
               <h3 className="text-sm font-semibold text-muted-foreground mb-2 uppercase tracking-wide">
                 {method.label}
@@ -103,7 +107,7 @@ export default function Contact() {
 
               <div className="space-y-4">
                 <div className="flex items-start gap-3">
-                  <span className="text-2xl">📌</span>
+                  <MapPin className="w-5 h-5 text-accent shrink-0 mt-0.5" />
                   <div>
                     <h6 className="font-semibold text-foreground mb-1">
                       Project Management & Technical Coordination Office:
@@ -120,19 +124,21 @@ Agargaon, Dhaka–1217, Bangladesh
                 </div>
 
                 <div className="flex items-start gap-3">
-                  <span className="text-2xl">📞</span>
+                  <Phone className="w-5 h-5 text-accent shrink-0 mt-0.5" />
                   <div>
                     <h6 className="font-semibold text-foreground mb-1">
                       Technical Support & Project Coordination:
                     </h6>
                     <p className="text-muted-foreground text-sm">
-                      (+88) 01710 27 87 60
+                      <a href="tel:+8801939330099" className="hover:text-accent transition-colors">(+88) 01939 33 00 99</a>
+                      <br />
+                      <a href="tel:+8801710278760" className="hover:text-accent transition-colors">(+88) 01710 27 87 60</a>
                     </p>
                   </div>
                 </div>
 
                 <div className="flex items-start gap-3">
-                  <span className="text-2xl">📧</span>
+                  <Mail className="w-5 h-5 text-accent shrink-0 mt-0.5" />
                   <div>
                     <h6 className="font-semibold text-foreground mb-1">
                       Official Project Communication:
@@ -146,8 +152,8 @@ Agargaon, Dhaka–1217, Bangladesh
             </div>
 
             <div className="p-6 border border-accent/30 rounded-xl bg-accent/5">
-              <h4 className="text-lg font-bold text-foreground mb-2">
-                Response Time
+              <h4 className="text-lg font-bold text-foreground mb-2 flex items-center gap-2">
+                <Clock className="w-5 h-5 text-accent" /> Response Time
               </h4>
               <p className="text-muted-foreground mb-3">
                 I will respond to your queries within 24 hours.
@@ -223,10 +229,10 @@ Agargaon, Dhaka–1217, Bangladesh
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               <button
                 type="submit"
-                className="w-full px-6 py-3 bg-accent text-accent-foreground rounded-lg font-semibold hover:opacity-90 active:scale-95 transition-all duration-200"
+                className="w-full h-12 px-6 bg-accent text-accent-foreground rounded-full font-semibold hover:opacity-90 disabled:opacity-60 transition-opacity"
                 disabled={loading}
               >
-                Send Message
+                {loading ? "Sending…" : "Send Message"}
               </button>
               
               <button
@@ -239,14 +245,18 @@ Agargaon, Dhaka–1217, Bangladesh
                     message: "Hi Abu, I'm interested in hiring you for project management services. Please let me know your availability and rates."
                   });
                 }}
-                className="w-full px-6 py-3 bg-gradient-to-r from-teal-500 to-cyan-500 text-white rounded-lg font-semibold hover:from-teal-600 hover:to-cyan-600 transition-all duration-300 shadow-lg hover:shadow-xl border-2 border-teal-400/50"
+                className="w-full h-12 px-6 bg-primary text-primary-foreground rounded-full font-semibold hover:bg-primary/90 transition-colors"
               >
                 Hire Me
               </button>
             </div>
 
-            <p className="text-xs text-muted-foreground text-center">
-              This will open your email app to send the message
+            <p role="status" aria-live="polite" className={`text-sm text-center ${status === "sent" ? "text-emerald-600 dark:text-emerald-400" : status === "error" ? "text-destructive" : "text-muted-foreground"}`}>
+              {status === "sent"
+                ? "Thanks! Your message has been sent. I will reply within 24 hours."
+                : status === "error"
+                  ? "Sorry, the message could not be sent. Please email abu.kowsar@doict.gov.bd directly."
+                  : "Your details are only used to reply to you."}
             </p>
           </form>
         </div>

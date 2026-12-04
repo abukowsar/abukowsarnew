@@ -35,7 +35,7 @@ export default function Awards() {
     {
       icon: GraduationCap,
       title: "Scholarship",
-      color: "from-blue-500 to-indigo-500",
+      color: "from-primary to-primary/70",
       items: [
         "PhD in Aerospace Engineering, Kyutech-Kyushu Institute of Technology, Japan",
       ],
@@ -55,7 +55,7 @@ export default function Awards() {
     {
       icon: Users,
       title: "Conference",
-      color: "from-purple-500 to-pink-500",
+      color: "from-accent to-accent/70",
       items: [
         "Combating Online Harassment: A Hybrid LSTM-CNN Approach to Cyberbullying Detection - ICMLA, 2025",
         "On Handling AI Tasks in CPU with Low Latency and High Performance - ICAISC 2024",
@@ -78,7 +78,7 @@ export default function Awards() {
     {
       icon: Award,
       title: "Membership",
-      color: "from-green-500 to-teal-500",
+      color: "from-primary to-primary/70",
       items: [
         "Society of Quality Assurance Active Membership-AM (2025-Present)",
         "Professional Innovation Membership GIMI-IAOIP (2025 – Present)",
@@ -89,7 +89,7 @@ export default function Awards() {
     {
       icon: Briefcase,
       title: "Training and Workshop",
-      color: "from-cyan-500 to-blue-500",
+      color: "from-accent to-accent/70",
       items: [
         "Rise of Agile: A Paradigm Shift in Management - Project Management Institute",
         "Entrepreneurship & Skill Development Project - BIDA (Prime Ministers Office)",
@@ -107,21 +107,16 @@ export default function Awards() {
   return (
     <section id="awards" className="py-20 px-4 relative overflow-hidden">
       {/* Background Shapes */}
-      <div className="absolute top-0 left-0 w-64 h-64 bg-primary/5 rounded-full blur-3xl" />
-      <div className="absolute bottom-0 right-0 w-96 h-96 bg-accent/5 rounded-full blur-3xl" />
 
       <div className="max-w-7xl mx-auto relative">
         {/* Section Header */}
         <div className="text-center mb-12">
-          <span className="text-primary text-sm font-semibold tracking-wider uppercase">
-            Awards
-          </span>
+          <span className="eyebrow">05 — Recognition</span>
           <h2 className="text-4xl md:text-5xl font-bold text-foreground mt-2 mb-4">
             Recognition & Achievements
           </h2>
           <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
-            A prize or other mark of recognition given in honour of an
-            achievement
+            Honours received for innovation, public service and delivery excellence.
           </p>
         </div>
 

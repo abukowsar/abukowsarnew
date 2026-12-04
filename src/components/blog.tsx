@@ -6,6 +6,9 @@ import ImageLightbox from "./image-lightbox";
 import blog1 from "@/assets/images/blog/blog/blog1.jpg";
 import blog2 from "@/assets/images/blog/blog/blog2.png";
 import blog3 from "@/assets/images/blog/blog/blog3.png";
+import embassyIct from "@/assets/images/blog/blog/embassy-ict-officer.webp";
+import stemAi from "@/assets/images/blog/blog/stem-ai-education.webp";
+import digitalTransformation from "@/assets/images/blog/blog/digital-transformation.png";
 import Image from "next/image";
 
 export default function Blog() {
@@ -23,15 +26,15 @@ export default function Blog() {
     {
       id: 1,
       title:
-        "Khoj is an AI-based fact-checking website. ",
+        "Khoj: an AI-based fact-checking website",
       excerpt:
-        "When you ask Khoj to verify something, it first collects information from the internet, social media, news archives, and multimedia sources. ",
+        "When you ask Khoj to verify something, it first collects information from the internet, social media, news archives and multimedia sources.",
       category: "Technology",
       date: "30 Nov, 2025",
       readTime: "5 min read",
       image: blog1,
       icon: "🌐",
-      color: "bg-blue-500",
+      color: "bg-accent",
     },
     {
       id: 2,
@@ -44,7 +47,7 @@ export default function Blog() {
       readTime: "7 min read",
       image: blog2,
       icon: "📱",
-      color: "bg-purple-500",
+      color: "bg-primary",
     },
     {
       id: 3,
@@ -56,43 +59,43 @@ export default function Blog() {
       readTime: "6 min read",
       image: blog3,
       icon: "🚀",
-      color: "bg-green-500",
+      color: "bg-accent",
     },
     {
       id: 4,
-      title: "Digital Transformation in Government Services",
-      excerpt:
-        "How e-governance initiatives are reshaping public service delivery through innovative digital solutions and citizen-centric approaches.",
+      title: "Why Every Embassy Needs an ICT Officer (Technical and Economical point of view)",
+      excerpt: "Diplomacy has moved into the network layer. Trade, services, labour, crime and influence now travel over fibre and satellite, and every Bangladeshi mission abroad now needs a dedicated ICT officer.",
       category: "GovTech",
-      date: "5 Jun, 2024",
-      readTime: "8 min read",
-      image: blog2,
+      date: "9 Sep, 2026",
+      readTime: "5 min read",
+      image: embassyIct,
       icon: "🏛️",
-      color: "bg-orange-500",
+      color: "bg-primary",
+      url: "https://medium.com/@m.a.kowsar/why-every-embassy-needs-an-ict-officer-technical-and-economical-point-of-view-5f3ff337b7a8",
     },
     {
       id: 5,
-      title: "Cybersecurity Best Practices for Modern Organizations",
-      excerpt:
-        "Essential security measures and protocols to protect digital assets in an increasingly connected world.",
-      category: "Security",
-      date: "20 May, 2024",
-      readTime: "10 min read",
-      image: blog1,
-      icon: "🔐",
-      color: "bg-red-500",
+      title: "Expanding STEM and AI education in Bangladesh: New hope for solving unemployment",
+      excerpt: "Expanding science, technology, engineering, mathematics and AI education is being seen as a potential answer to Bangladesh's rising unemployment, especially among educated youth.",
+      category: "Education",
+      date: "4 Feb, 2025",
+      readTime: "6 min read",
+      image: stemAi,
+      icon: "🎓",
+      color: "bg-accent",
+      url: "https://medium.com/@m.a.kowsar/expanding-stem-and-ai-education-in-bangladesh-new-hope-for-solving-unemployment-d995cc5a3de5",
     },
     {
       id: 6,
-      title: "AI-Powered Project Management Tools",
-      excerpt:
-        "Leveraging artificial intelligence to streamline project workflows, enhance team collaboration, and improve delivery outcomes.",
-      category: "AI/ML",
-      date: "12 Apr, 2024",
-      readTime: "6 min read",
-      image: blog3,
-      icon: "🤖",
-      color: "bg-cyan-500",
+      title: "Digital Transformation in Government Services",
+      excerpt: "How governments can move public services online, putting citizens first with simpler processes, shared digital infrastructure and secure, data-driven delivery.",
+      category: "GovTech",
+      date: "4 Dec, 2026",
+      readTime: "5 min read",
+      image: digitalTransformation,
+      icon: "🏢",
+      color: "bg-accent",
+      url: "https://medium.com/@m.a.kowsar/digital-transformation-in-government-services-fefd2f0edb7d",
     },
   ];
 
@@ -119,22 +122,17 @@ export default function Blog() {
       >
         {/* Background decorative elements */}
         <div className="absolute inset-0 overflow-hidden pointer-events-none">
-          <div className="absolute top-40 left-20 w-96 h-96 bg-primary/5 rounded-full blur-3xl" />
-          <div className="absolute bottom-40 right-20 w-96 h-96 bg-accent/5 rounded-full blur-3xl" />
         </div>
 
         <div className="max-w-7xl mx-auto relative z-10">
           {/* Header */}
           <div className="text-center mb-16">
-            <span className="inline-block px-4 py-2 rounded-full bg-primary/10 text-primary text-sm font-medium mb-6">
-              Blog
-            </span>
+            <span className="eyebrow inline-block mb-5">06 — Writing</span>
             <h2 className="text-4xl md:text-5xl lg:text-6xl font-bold text-foreground tracking-tight mb-4">
-              Regular News
+              Notes &amp; <em className="text-accent">news</em>
             </h2>
             <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
-              Comprehensive up-to-date news coverage, aggregated from sources
-              all over the world.
+              Updates and perspectives on GovTech, AI, cyber safety and project delivery.
             </p>
           </div>
 
@@ -154,8 +152,9 @@ export default function Blog() {
                     src={post.image || "/placeholder.svg"}
                     alt={post.title}
                     className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
-                    width={300}
-                    height={300}
+                    width={600}
+                    height={448}
+                    sizes="(min-width: 1024px) 400px, (min-width: 768px) 50vw, 100vw"
                     onClick={() => handleImageClick(post.image.src, post.title)}
                   />
 
@@ -179,10 +178,14 @@ export default function Blog() {
                 {/* Content */}
                 <div className="p-6">
                   {/* Title */}
-                  <h3 className="text-lg font-bold text-foreground mb-3 line-clamp-2 group-hover:text-primary transition-colors duration-300">
-                    <a href="#" className="hover:underline">
-                      {post.title}
-                    </a>
+                  <h3 className="font-display text-2xl leading-tight text-foreground mb-3 line-clamp-2 group-hover:text-accent transition-colors duration-300">
+                    {post.url ? (
+                      <a href={post.url} target="_blank" rel="noopener noreferrer" className="hover:underline decoration-accent underline-offset-4">
+                        {post.title}
+                      </a>
+                    ) : (
+                      post.title
+                    )}
                   </h3>
 
                   {/* Excerpt */}
@@ -230,6 +233,19 @@ export default function Blog() {
                       </span>
                     </div>
                   </div>
+                  {post.url && (
+                    <a
+                      href={post.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-foreground border-b-2 border-accent pb-0.5 hover:text-accent transition-colors"
+                    >
+                      Read on Medium
+                      <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden>
+                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M7 17L17 7M9 7h8v8" />
+                      </svg>
+                    </a>
+                  )}
                 </div>
 
                 {/* Hover Overlay Effect */}
@@ -242,7 +258,7 @@ export default function Blog() {
           <div className="text-center mt-12">
             <a 
               href="/news"
-              className="inline-flex items-center gap-2 px-8 py-4 bg-primary text-primary-foreground rounded-xl font-semibold hover:bg-primary/90 transition-all duration-300 hover:shadow-xl hover:shadow-primary/25 hover:scale-105"
+              className="inline-flex items-center gap-2 h-12 px-7 bg-primary text-primary-foreground rounded-full font-semibold hover:bg-primary/90 transition-colors"
             >
               View All Articles
               <svg

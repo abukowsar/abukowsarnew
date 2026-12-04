@@ -39,3 +39,9 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+.vercel
+.env*
+
+# book source files (the site serves page images only, never the PDF)
+/book-sources/*.pdf

@@ -1,18 +1,19 @@
 "use client";
 
 import { useState } from "react";
+import { ArrowRight, BadgeCheck, CalendarCheck, FileText, Handshake, Linkedin, Mail } from "lucide-react";
 
 export default function About() {
   const [activeTab, setActiveTab] = useState("skills");
 
   const skills = [
-    { name: "Project Management", level: 95, color: "bg-red-500" },
+    { name: "Project Management", level: 95, color: "bg-primary" },
     { name: "Agile / Scrum", level: 90, color: "bg-primary" },
-    { name: "Change Management", level: 85, color: "bg-green-500" },
-    { name: "Jira / Confluence", level: 80, color: "bg-yellow-500" },
-    { name: "Risk Management", level: 80, color: "bg-cyan-500" },
-    { name: "Stakeholder Communication", level: 80, color: "bg-purple-500" },
-    { name: "Digital Transformation", level: 90, color: "bg-blue-500" },
+    { name: "Change Management", level: 85, color: "bg-accent" },
+    { name: "Jira / Confluence", level: 80, color: "bg-primary" },
+    { name: "Risk Management", level: 80, color: "bg-accent" },
+    { name: "Stakeholder Communication", level: 80, color: "bg-primary" },
+    { name: "Digital Transformation", level: 90, color: "bg-accent" },
   ];
 
   const experiences = [
@@ -21,22 +22,22 @@ export default function About() {
       company:
         "Dept. of ICT, ICT Division, Ministry of Posts Telecommunications and ICT",
       period: "2019 - Present",
-      duration: "6 years",
+      duration: `${new Date().getFullYear() - 2019} years`,
       description:
         "Working closely with analysts, designers and staff, Producing detailed specifications and writing the program codes, Testing the product in controlled, real situations before going live, Preparation of training manuals for users, Maintaining the systems once they are up and running.",
     },
     {
-      title: "Project Manager",
-      company: "Bright Tech Company, Ltd.",
+      title: "Assistant Programmer",
+      company: "PDBF, RDCD, Ministry of LGED & Co.",
       period: "2015 - 2019",
       duration: "4 years",
       description:
-        "Design, development, and maintenance of software solutions and databases that streamline organizational processes and improve service delivery for large-scale rollouts.",
+        "Design, development, and maintenance of software solutions and databases that streamline organizational processes and improve service delivery for large-scale rollouts of Micro-credit for the Alleviation of Poverty.",
     },
     {
       title: "Technical Project Manager",
       company: "Bangladesh Canada Friendship Technology Ltd. (BCF Tech)",
-      period: "2013 - 2015",
+      period: "2014 - 2015",
       duration: "2 years",
       description:
         "Develop comprehensive project plans that merge customer requirements with company goals and coordinate various managers and technical personnel during all project phases, from initial development through implementation.",
@@ -118,28 +119,6 @@ export default function About() {
     },
   ];
 
-  const whatIDo = [
-    {
-      icon: "🚀",
-      title: "Product Delivery",
-      description: "End-to-end product delivery from MVP to Scale",
-    },
-    {
-      icon: "🏃‍♂️",
-      title: "Agile Leadership",
-      description: "Agile coaching and Scrum Mastery",
-    },
-    {
-      icon: "🛡️",
-      title: "Risk Management",
-      description: "Project rescue and risk mitigation",
-    },
-    {
-      icon: "📊",
-      title: "PMO Excellence",
-      description: "PMO setup, reporting & dashboards",
-    },
-  ];
 
   const coreStrengths = [
     {
@@ -174,16 +153,12 @@ export default function About() {
     >
       {/* Background decorative elements */}
       <div className="absolute inset-0 overflow-hidden pointer-events-none">
-        <div className="absolute top-20 right-10 w-72 h-72 bg-primary/5 rounded-full blur-3xl" />
-        <div className="absolute bottom-20 left-10 w-96 h-96 bg-accent/5 rounded-full blur-3xl" />
       </div>
 
       <div className="max-w-7xl mx-auto relative z-10">
         {/* Header */}
         <div className="text-center mb-16">
-          <span className="inline-block px-4 py-2 rounded-full bg-primary/10 text-primary text-sm font-medium mb-6">
-            Get To Know Me
-          </span>
+          <span className="eyebrow inline-block mb-5">08 — About</span>
           <h2 className="text-4xl md:text-5xl lg:text-6xl font-bold text-foreground tracking-tight">
             About Me
           </h2>
@@ -232,103 +207,63 @@ export default function About() {
                     <p className="text-xs text-muted-foreground">Reduced delays</p>
                   </div>
                   <div className="text-center p-3 rounded-lg bg-background/50">
-                    <p className="text-2xl font-bold text-violet-500">20%</p>
+                    <p className="text-2xl font-bold text-accent">20%</p>
                     <p className="text-xs text-muted-foreground">Customer satisfaction ↑</p>
                   </div>
                 </div>
               </div>
             </div>
 
-            {/* What I Do - Grid Layout */}
-            <div className="p-6 rounded-2xl bg-card border border-border/50 hover:border-primary/30 transition-all duration-300 hover:shadow-xl hover:shadow-primary/5">
-              <h3 className="text-xl font-bold text-foreground mb-6 flex items-center gap-2">
-                <span className="w-8 h-8 rounded-lg bg-primary/10 flex items-center justify-center text-lg">
-                  🎯
+            {/* Let's work together */}
+            <div className="p-6 rounded-2xl bg-card border border-border/50">
+              <h3 className="font-display text-2xl text-foreground mb-5 flex items-center gap-3">
+                <span className="w-9 h-9 rounded-lg bg-accent/10 text-accent flex items-center justify-center">
+                  <Handshake className="w-4 h-4" />
                 </span>
-                What I Do
+                Let&apos;s work together
               </h3>
 
-              <div className="grid grid-cols-1 gap-4">
-                {whatIDo.map((item, index) => (
-                  <div key={index} className="flex gap-3 group cursor-pointer">
-                    <div className="w-10 h-10 rounded-lg bg-gradient-to-br from-primary/10 to-primary/5 flex items-center justify-center flex-shrink-0 group-hover:scale-110 transition-transform">
-                      <span className="text-lg">{item.icon}</span>
-                    </div>
-                    <div className="flex-1">
-                      <h4 className="font-semibold text-foreground text-sm mb-0.5 group-hover:text-primary transition-colors">
-                        {item.title}
-                      </h4>
-                      <p className="text-xs text-muted-foreground">
-                        {item.description}
-                      </p>
-                    </div>
-                  </div>
-                ))}
+              <div className="space-y-3">
+                <a
+                  href="/#contact"
+                  className="group flex w-full items-center justify-center gap-2 h-12 rounded-full bg-primary text-primary-foreground font-semibold hover:bg-primary/90 transition-colors"
+                >
+                  <CalendarCheck className="w-4 h-4" />
+                  Book a free consultation
+                  <ArrowRight className="w-4 h-4 group-hover:translate-x-0.5 transition-transform" />
+                </a>
+                <a
+                  href="/resume"
+                  className="flex w-full items-center justify-center gap-2 h-12 rounded-full border border-border bg-background font-semibold text-foreground hover:border-accent hover:text-accent transition-colors"
+                >
+                  <FileText className="w-4 h-4" />
+                  View résumé
+                </a>
+                <div className="grid grid-cols-2 gap-3">
+                  <a
+                    href="https://www.linkedin.com/in/abukowsar/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="flex items-center justify-center gap-2 h-11 rounded-full bg-primary/10 text-primary text-sm font-medium hover:bg-primary/15 transition-colors"
+                  >
+                    <Linkedin className="w-4 h-4" /> LinkedIn
+                  </a>
+                  <a
+                    href="mailto:abu.kowsar@doict.gov.bd"
+                    className="flex items-center justify-center gap-2 h-11 rounded-full bg-accent/10 text-accent text-sm font-medium hover:bg-accent/15 transition-colors"
+                  >
+                    <Mail className="w-4 h-4" /> Email
+                  </a>
+                </div>
               </div>
-            </div>
 
-            {/* Action Buttons - Modern Concept */}
-            <div className="p-6 rounded-2xl bg-gradient-to-br from-accent/5 via-card to-card border border-border/50 hover:border-accent/30 transition-all duration-300 hover:shadow-xl hover:shadow-accent/5">
-              <h3 className="text-xl font-bold text-foreground mb-6 flex items-center gap-2">
-                <span className="w-8 h-8 rounded-lg bg-accent/10 flex items-center justify-center text-lg">
-                  🚀
+              <div className="mt-5 pt-4 border-t border-border/50 flex items-center justify-center gap-5 text-xs text-muted-foreground">
+                <span className="flex items-center gap-1.5">
+                  <span className="w-2 h-2 bg-emerald-500 rounded-full" /> Available now
                 </span>
-                Let's Work Together
-              </h3>
-
-              <div className="space-y-4">
-                {/* Get Started Button */}
-                <button className="w-full group relative overflow-hidden bg-gradient-to-r from-teal-500 to-cyan-500 text-white rounded-xl p-4 font-semibold hover:from-teal-600 hover:to-cyan-600 transition-all duration-300 hover:scale-105 hover:shadow-xl hover:shadow-teal-500/25">
-                  <div className="flex items-center justify-center gap-3">
-                    <span className="text-lg">🎯</span>
-                    <span>Get Started - It's Free</span>
-                    <svg className="w-5 h-5 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 8l4 4m0 0l-4 4m4-4H3" />
-                    </svg>
-                  </div>
-                  <div className="absolute inset-0 bg-gradient-to-r from-white/0 via-white/20 to-white/0 translate-x-[-100%] group-hover:translate-x-[100%] transition-transform duration-700"></div>
-                </button>
-
-                {/* Contact Sales Button */}
-                <button className="w-full group border-2 border-primary text-primary rounded-xl p-4 font-semibold hover:bg-primary hover:text-primary-foreground transition-all duration-300 hover:scale-105">
-                  <div className="flex items-center justify-center gap-3">
-                    <span className="text-lg">💼</span>
-                    <span>Contact Sales</span>
-                    <svg className="w-5 h-5 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z" />
-                    </svg>
-                  </div>
-                </button>
-
-                {/* Quick Actions */}
-                <div className="grid grid-cols-2 gap-3 pt-2">
-                  <button className="group flex items-center justify-center gap-2 p-3 bg-blue-50 hover:bg-blue-100 text-blue-600 hover:text-blue-700 rounded-lg font-medium transition-all hover:scale-105">
-                    <span className="text-sm">📞</span>
-                    <span className="text-sm">Call Now</span>
-                  </button>
-                  <button className="group flex items-center justify-center gap-2 p-3 bg-green-50 hover:bg-green-100 text-green-600 hover:text-green-700 rounded-lg font-medium transition-all hover:scale-105">
-                    <span className="text-sm">📧</span>
-                    <span className="text-sm">Email</span>
-                  </button>
-                </div>
-
-                {/* Trust Indicators */}
-                <div className="pt-4 border-t border-border/50">
-                  <div className="flex items-center justify-center gap-4 text-xs text-muted-foreground">
-                    <div className="flex items-center gap-1">
-                      <span className="w-2 h-2 bg-green-500 rounded-full"></span>
-                      <span>Available Now</span>
-                    </div>
-                    <div className="flex items-center gap-1">
-                      <span className="text-yellow-500">⭐</span>
-                      <span>5.0 Rating</span>
-                    </div>
-                    <div className="flex items-center gap-1">
-                      <span className="text-blue-500">🛡️</span>
-                      <span>Certified PMP</span>
-                    </div>
-                  </div>
-                </div>
+                <span className="flex items-center gap-1.5">
+                  <BadgeCheck className="w-3.5 h-3.5 text-primary" /> PMP &amp; PMI-ACP certified
+                </span>
               </div>
             </div>
           </div>
@@ -461,7 +396,7 @@ export default function About() {
                           <div className="absolute left-2 top-4 bottom-0 w-[2px] bg-border" />
                         )}
                         {/* Timeline dot - Fixed positioning */}
-                        <div className="absolute left-0 top-0 w-4 h-4 rounded-full bg-violet-500 border-4 border-background group-hover:scale-125 transition-transform" />
+                        <div className="absolute left-0 top-0 w-4 h-4 rounded-full bg-accent border-4 border-background group-hover:scale-125 transition-transform" />
 
                         <div className="p-5 rounded-xl bg-secondary/30 hover:bg-secondary/50 transition-colors ml-2">
                           <div className="flex items-start justify-between gap-4">
@@ -473,7 +408,7 @@ export default function About() {
                                 {cert.issuer}
                               </p>
                             </div>
-                            <span className="px-3 py-1 text-xs font-medium bg-violet-500/10 text-violet-600 dark:text-violet-400 rounded-full whitespace-nowrap">
+                            <span className="px-3 py-1 text-xs font-medium bg-accent/10 text-accent rounded-full whitespace-nowrap">
                               {cert.date}
                             </span>
                           </div>

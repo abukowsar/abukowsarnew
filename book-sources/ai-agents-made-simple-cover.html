@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@500;700&family=Plus+Jakarta+Sans:wght@500;700;800&display=block" rel="stylesheet">
+<style>
+  * { margin: 0; box-sizing: border-box; }
+  html, body { width: 600px; height: 900px; overflow: hidden; }
+  .cover {
+    position: relative; width: 600px; height: 900px; overflow: hidden; color: #f6f2ea;
+    background: radial-gradient(120% 70% at 75% 18%, #16855f 0%, #0d6a4c 38%, #084a36 70%, #063628 100%);
+    font-family: "Plus Jakarta Sans", sans-serif;
+  }
+  .grain { position: absolute; inset: 0; opacity: .07;
+    background-image: radial-gradient(#fff 1px, transparent 1px); background-size: 14px 14px; }
+  .top { position: absolute; top: 34px; left: 44px; right: 40px; display: flex; justify-content: space-between; align-items: center; }
+  .series { font-family: "Hind Siliguri"; font-weight: 700; font-size: 17px; letter-spacing: .02em; color: #e9dcbc; }
+  .series span { font-family: "Plus Jakarta Sans"; font-weight: 600; font-size: 13px; color: #a9d8c3; letter-spacing: .14em; text-transform: uppercase; margin-left: 6px; }
+  .pill { font-size: 12px; font-weight: 800; letter-spacing: .14em; color: #0b4d37; background: #f3e7c8; border-radius: 99px; padding: 6px 12px; }
+  svg.art { position: absolute; top: 78px; left: 0; width: 600px; height: 430px; }
+  .node text { font-family: "Hind Siliguri"; }
+  .chip { font-family: "Hind Siliguri"; font-weight: 600; }
+  .titles { position: absolute; left: 44px; right: 40px; bottom: 104px; }
+  .kicker { font-size: 12.5px; font-weight: 800; letter-spacing: .3em; color: #d9b25c; text-transform: uppercase; }
+  h1 { font-family: "Hind Siliguri"; font-weight: 700; font-size: 84px; line-height: 1.05; margin-top: 8px; white-space: nowrap; letter-spacing: -.01em; }
+  h2 { font-family: "Hind Siliguri"; font-weight: 700; font-size: 60px; line-height: 1.05; color: #e7c77a; margin-top: 0; }
+  .en { margin-top: 18px; font-size: 31px; font-weight: 800; letter-spacing: -.01em; }
+  .en em { font-style: normal; color: #8fdcb8; }
+  .foot { position: absolute; left: 44px; right: 40px; bottom: 38px; padding-top: 16px; border-top: 1px solid rgba(246,242,234,.25);
+    display: flex; justify-content: space-between; align-items: center; font-size: 15px; }
+  .foot b { font-weight: 700; }
+  .foot .bn { font-family: "Hind Siliguri"; font-weight: 700; font-size: 17px; }
+  .tag { font-size: 12px; font-weight: 800; letter-spacing: .16em; color: #a9d8c3; }
+</style></head>
+<body><div class="cover">
+  <div class="grain"></div>
+  <div class="top">
+    <div class="series">সহজ পাঠ<span>Easy Read</span></div>
+    <div class="pill">BN · EN</div>
+  </div>
+
+  <svg class="art" viewBox="0 0 600 470">
+    <defs>
+      <marker id="ah" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#fff"/></marker>
+    </defs>
+    <!-- halo rings -->
+    <circle cx="330" cy="240" r="228" fill="rgba(255,255,255,.04)"/>
+    <circle cx="330" cy="240" r="178" fill="rgba(255,255,255,.05)"/>
+    <circle cx="330" cy="240" r="118" fill="rgba(255,255,255,.10)"/>
+    <!-- dotted orbit -->
+    <circle cx="330" cy="240" r="140" fill="none" stroke="#d9a441" stroke-width="2.5" stroke-dasharray="1 9" stroke-linecap="round"/>
+    <!-- loop arrows -->
+    <path d="M389.2 113.1 A140 140 0 0 1 469.5 252.2" fill="none" stroke="#fff" stroke-width="3.5" marker-end="url(#ah)"/>
+    <path d="M410.3 354.7 A140 140 0 0 1 249.7 354.7" fill="none" stroke="#fff" stroke-width="3.5" marker-end="url(#ah)"/>
+    <path d="M190.5 252.2 A140 140 0 0 1 270.8 113.1" fill="none" stroke="#fff" stroke-width="3.5" marker-end="url(#ah)"/>
+    <!-- robot -->
+    <g transform="translate(330 240)">
+      <rect x="-6" y="-78" width="12" height="22" fill="#0a4433"/>
+      <circle cx="0" cy="-82" r="12" fill="#d9a441"/>
+      <rect x="-72" y="-58" width="144" height="116" rx="30" fill="#0a4a37"/>
+      <rect x="-84" y="-18" width="14" height="34" rx="6" fill="#d9a441"/>
+      <rect x="70" y="-18" width="14" height="34" rx="6" fill="#d9a441"/>
+      <rect x="-54" y="-40" width="108" height="80" rx="20" fill="#12775a"/>
+      <circle cx="-22" cy="-10" r="14" fill="#fff"/><circle cx="-19" cy="-9" r="6.5" fill="#0a2e23"/>
+      <circle cx="22" cy="-10" r="14" fill="#fff"/><circle cx="25" cy="-9" r="6.5" fill="#0a2e23"/>
+      <path d="M-24 16 Q0 36 24 16" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round"/>
+      <rect x="-26" y="62" width="52" height="14" rx="6" fill="#d9a441"/>
+    </g>
+    <!-- loop nodes -->
+    <g class="node">
+      <circle cx="330" cy="100" r="46" fill="#12775a" stroke="#fff" stroke-width="4"/>
+      <text x="330" y="104" text-anchor="middle" font-size="27" font-weight="700" fill="#fff">দেখা</text>
+      <text x="330" y="124" text-anchor="middle" font-size="10" font-weight="700" fill="#bfe6d4" font-family="Plus Jakarta Sans" letter-spacing="1.5">OBSERVE</text>
+      <circle cx="451" cy="310" r="46" fill="#12775a" stroke="#fff" stroke-width="4"/>
+      <text x="451" y="314" text-anchor="middle" font-size="27" font-weight="700" fill="#fff">করা</text>
+      <text x="451" y="334" text-anchor="middle" font-size="10" font-weight="700" fill="#bfe6d4" font-family="Plus Jakarta Sans" letter-spacing="1.5">ACT</text>
+      <circle cx="209" cy="310" r="46" fill="#12775a" stroke="#fff" stroke-width="4"/>
+      <text x="209" y="314" text-anchor="middle" font-size="27" font-weight="700" fill="#fff">ভাবা</text>
+      <text x="209" y="334" text-anchor="middle" font-size="10" font-weight="700" fill="#bfe6d4" font-family="Plus Jakarta Sans" letter-spacing="1.5">THINK</text>
+    </g>
+    <!-- tool chips -->
+    <g font-size="15" fill="#f6f2ea">
+      <rect x="474" y="72" width="70" height="32" rx="8" fill="#0a3f2f" stroke="rgba(255,255,255,.35)"/>
+      <text x="509" y="93" text-anchor="middle" font-family="Plus Jakarta Sans" font-weight="800" font-size="13">MCP</text>
+      <rect x="132" y="128" width="62" height="32" rx="8" fill="#0a3f2f" stroke="rgba(255,255,255,.35)"/>
+      <text class="chip" x="163" y="150" text-anchor="middle">টুল</text>
+      <rect x="500" y="186" width="80" height="32" rx="8" fill="#0a3f2f" stroke="rgba(255,255,255,.35)"/>
+      <text class="chip" x="540" y="208" text-anchor="middle">মেমরি</text>
+      <rect x="288" y="408" width="84" height="32" rx="8" fill="#0a3f2f" stroke="rgba(255,255,255,.35)"/>
+      <text class="chip" x="330" y="430" text-anchor="middle">ফাইল</text>
+    </g>
+  </svg>
+
+  <div class="titles">
+    <div class="kicker">From the loop to production</div>
+    <h1>এআই এজেন্ট</h1>
+    <h2>সহজ পাঠ</h2>
+    <div class="en">AI Agents, <em>Made Simple</em></div>
+  </div>
+  <div class="foot">
+    <span><span class="bn">ইঞ্জি. আবু কাউছার</span> · <b>Engr. Abu Kowsar</b></span>
+    <span class="tag">18 CHAPTERS</span>
+  </div>
+</div></body></html>
